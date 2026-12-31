@@ -39,8 +39,8 @@
 
    <h5>Costas Ford</h5>
 
-   <a href="https://github.com/costasford" target="_blank">
-      <img src="https://img.shields.io/badge/-Portfolio:_costasford.github.io-darkgreen?style=flat&logo=medium"/>
+   <a href="https://costasford.com" target="_blank">
+      <img src="https://img.shields.io/badge/-Portfolio:_costasford.com-darkgreen?style=flat&logo=medium"/>
    </a>
    <a href="https://www.linkedin.com/in/costasford/" target="_blank">
       <img src="https://img.shields.io/badge/-linkedin.com/in/costasford-blue?style=flat&``logo=Linkedin&logoColor=white">
