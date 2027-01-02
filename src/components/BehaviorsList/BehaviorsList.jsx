@@ -14,10 +14,10 @@ export default function BehaviorsList({behaviors}){
                   <h5 className="fw-bold mb-2">{behavior.behaviorName}</h5>
                   <div className="d-flex align-items-center">
                     <Badge bg="primary" className="me-2">
-                      {behavior.measurementType || 'Frequency'}
+                      {behavior.recording}
                     </Badge>
                     <small className="text-muted">
-                      Target: {behavior.targetBehavior || 'Increase positive behavior'}
+                      Goal date: {behavior.goalDate}
                     </small>
                   </div>
                 </div>
@@ -38,7 +38,7 @@ export default function BehaviorsList({behaviors}){
                     variant="primary" 
                     size="sm"
                   >
-                    📈 View Graph
+                    ✏️ Record Data
                   </Button>
                 </div>
               </Col>

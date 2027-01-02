@@ -8,22 +8,22 @@ export default function HomePage(){
         {
             icon: "👤",
             title: "Create Account",
-            description: "Get started in minutes with our intuitive sign-up process. Begin tracking progress immediately with our user-friendly platform."
+            description: "Sign up with an email and password to open your dashboard, then add the behaviors you want to track."
         },
         {
             icon: "📊",
             title: "Record Data",
-            description: "Use evidence-based ABA measurement techniques including frequency, duration, latency, and interval recording methods."
+            description: "Give each behavior one of four ABA measurements (frequency, duration, latency or interval), then record it with a counter and a timer."
         },
         {
-            icon: "📈",
-            title: "Visualize Progress",
-            description: "Automatic graphing features transform your data into clear, professional charts that showcase meaningful progress over time."
+            icon: "📋",
+            title: "Review Recordings",
+            description: "See the count and time from each recording in a list. Charts aren't built yet."
         },
         {
             icon: "📤",
             title: "Share Results",
-            description: "Export and share detailed reports with therapists, educators, and care teams to ensure coordinated, effective treatment."
+            description: "Planned, but not built yet: sharing behaviors with therapists and others who help."
         }
     ];
 
@@ -39,12 +39,12 @@ export default function HomePage(){
                                 <span className="text-primary"> ABA Outcomes</span>
                             </h1>
                             <p className="lead mb-4">
-                                Professional data collection and progress tracking for Applied Behavior Analysis. 
-                                Empower your team with evidence-based insights that drive meaningful results.
+                                Data collection for Applied Behavior Analysis (ABA), in and out of therapy sessions. 
+                                Choose a behavior, count it, time it, and keep the recordings together.
                             </p>
                             <div className="hero-buttons">
                                 <Button variant="primary" size="lg" as={Link} to='/signup' className="me-3">
-                                    Get Started Free
+                                    Get Started
                                 </Button>
                                 <Button variant="outline-primary" size="lg" as={Link} to='/recordings'>
                                     Learn More
@@ -68,7 +68,7 @@ export default function HomePage(){
                     <Col lg={12} className="text-center mb-5">
                         <h2 className="display-5 fw-bold">How Journey Works</h2>
                         <p className="lead text-muted">
-                            Four simple steps to transform your ABA data collection and analysis
+                            Three steps that work today, and one that's still planned
                         </p>
                     </Col>
                 </Row>
@@ -100,22 +100,22 @@ export default function HomePage(){
                                 <div className="benefit-item mb-3 d-flex align-items-start">
                                     <span className="text-primary me-3" style={{ fontSize: '1.5rem' }}>✓</span>
                                     <div>
-                                        <h5 className="fw-bold">Evidence-Based Methods</h5>
-                                        <p className="text-muted mb-0">Built on proven ABA measurement techniques and industry best practices.</p>
+                                        <h5 className="fw-bold">Four ABA Measurements</h5>
+                                        <p className="text-muted mb-0">Frequency, duration, latency and interval recording, each explained with an example on the ABA Methods page.</p>
                                     </div>
                                 </div>
                                 <div className="benefit-item mb-3 d-flex align-items-start">
                                     <span className="text-primary me-3" style={{ fontSize: '1.5rem' }}>✓</span>
                                     <div>
-                                        <h5 className="fw-bold">Real-Time Insights</h5>
-                                        <p className="text-muted mb-0">Track progress instantly with automatic data visualization and reporting.</p>
+                                        <h5 className="fw-bold">Counter and Timer</h5>
+                                        <p className="text-muted mb-0">Count a behavior and time it on the same page, then save both as one recording.</p>
                                     </div>
                                 </div>
                                 <div className="benefit-item mb-3 d-flex align-items-start">
                                     <span className="text-primary me-3" style={{ fontSize: '1.5rem' }}>✓</span>
                                     <div>
-                                        <h5 className="fw-bold">Team Collaboration</h5>
-                                        <p className="text-muted mb-0">Share data seamlessly with therapists, educators, and family members.</p>
+                                        <h5 className="fw-bold">Made for Time Between Sessions</h5>
+                                        <p className="text-muted mb-0">The idea came from a former ABA therapist who saw how hard it was for parents to track behaviors outside of sessions.</p>
                                     </div>
                                 </div>
                             </div>
@@ -125,26 +125,26 @@ export default function HomePage(){
                                 <Row>
                                     <Col sm={6} className="mb-4">
                                         <div className="stat-item">
-                                            <h3 className="display-6 fw-bold text-primary">95%</h3>
-                                            <p className="text-muted">User Satisfaction</p>
+                                            <h3 className="display-6 fw-bold text-primary">4</h3>
+                                            <p className="text-muted">ABA Measurements</p>
                                         </div>
                                     </Col>
                                     <Col sm={6} className="mb-4">
                                         <div className="stat-item">
-                                            <h3 className="display-6 fw-bold text-primary">24/7</h3>
-                                            <p className="text-muted">Data Access</p>
+                                            <h3 className="display-6 fw-bold text-primary">2</h3>
+                                            <p className="text-muted">Recording Tools</p>
                                         </div>
                                     </Col>
                                     <Col sm={6} className="mb-4">
                                         <div className="stat-item">
-                                            <h3 className="display-6 fw-bold text-primary">50+</h3>
-                                            <p className="text-muted">ABA Centers</p>
+                                            <h3 className="display-6 fw-bold text-primary">React</h3>
+                                            <p className="text-muted">Front End</p>
                                         </div>
                                     </Col>
                                     <Col sm={6} className="mb-4">
                                         <div className="stat-item">
-                                            <h3 className="display-6 fw-bold text-primary">1000+</h3>
-                                            <p className="text-muted">Success Stories</p>
+                                            <h3 className="display-6 fw-bold text-primary">Express</h3>
+                                            <p className="text-muted">Back End</p>
                                         </div>
                                     </Col>
                                 </Row>
@@ -158,15 +158,15 @@ export default function HomePage(){
             <Container className="py-5 text-center">
                 <Row>
                     <Col lg={8} className="mx-auto">
-                        <h2 className="display-5 fw-bold mb-4">Ready to Transform Your ABA Practice?</h2>
+                        <h2 className="display-5 fw-bold mb-4">Ready to Try Journey?</h2>
                         <p className="lead mb-4">
-                            Join thousands of professionals who trust Journey for their data collection and analysis needs.
+                            Add a behavior, record it with the counter and timer, and see it in your list.
                         </p>
                         <Button variant="primary" size="lg" as={Link} to='/signup' className="me-3">
-                            Start Free Trial
+                            Get Started
                         </Button>
                         <Button variant="outline-primary" size="lg" as={Link} to='/contactus'>
-                            Contact Sales
+                            Contact Us
                         </Button>
                     </Col>
                 </Row>

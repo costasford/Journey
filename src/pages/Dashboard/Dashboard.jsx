@@ -4,8 +4,10 @@ import { Container, Row, Col, Card, Button } from 'react-bootstrap';
 import { Link } from 'react-router-dom';
 import { isDemoMode } from '../../utils/apiWrapper';
 
-export default function Dashboard({behaviors}){
+export default function Dashboard({behaviors, getRecords}){
     const behaviorCount = Object.keys(behaviors).length;
+    const records = Object.values(getRecords);
+    const occurrenceCount = records.reduce((total, record) => total + Number(record.occurrences), 0);
 
     return (
         <Container className="py-4">
@@ -20,7 +22,7 @@ export default function Dashboard({behaviors}){
                     fontSize: '14px',
                     textAlign: 'center'
                 }}>
-                    <strong>📊 Demo Dashboard:</strong> Viewing sample behavior data for demonstration purposes
+                    <strong>📊 Demo Dashboard:</strong> These are sample behaviors. Choose Record Data to use the counter and timer, or add a behavior of your own. Charts and sharing aren't built yet.
                 </div>
             )}
             
@@ -59,16 +61,16 @@ export default function Dashboard({behaviors}){
                 <Col md={4}>
                     <Card className="text-center border-0 shadow-sm">
                         <Card.Body>
-                            <h3 className="display-6 fw-bold text-success">85%</h3>
-                            <p className="text-muted mb-0">Data Completion</p>
+                            <h3 className="display-6 fw-bold text-success">{records.length}</h3>
+                            <p className="text-muted mb-0">Recordings</p>
                         </Card.Body>
                     </Card>
                 </Col>
                 <Col md={4}>
                     <Card className="text-center border-0 shadow-sm">
                         <Card.Body>
-                            <h3 className="display-6 fw-bold text-info">12</h3>
-                            <p className="text-muted mb-0">This Week</p>
+                            <h3 className="display-6 fw-bold text-info">{occurrenceCount}</h3>
+                            <p className="text-muted mb-0">Occurrences Counted</p>
                         </Card.Body>
                     </Card>
                 </Col>
