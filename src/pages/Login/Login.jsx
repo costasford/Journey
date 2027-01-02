@@ -2,8 +2,7 @@ import { Form, Button, Container, Card } from 'react-bootstrap';
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import './Login.css';
-import userService from '../../utils/userService';
-import { isDemoMode } from '../../utils/apiWrapper';
+import { api, isDemoMode } from '../../utils/apiWrapper';
 
 export default function Login(props){
 
@@ -23,7 +22,7 @@ export default function Login(props){
     async function handleSubmit(e){
         e.preventDefault();
         try{
-            await userService.login(login);
+            await api.login(login);
             props.handleSignUpOrLogin();
             navigate('/dashboard');
         }catch(err){
@@ -49,9 +48,9 @@ export default function Login(props){
                                     fontSize: '14px',
                                     textAlign: 'center'
                                 }}>
-                                    <strong>📊 Demo Mode:</strong> Use any email/password to try the demo!
+                                    <strong>📊 Demo Mode:</strong> Any made-up email and password will log you in. Please don't use a real password.
                                     <br />
-                                    <em>Example: demo@test.com / password123</em>
+                                    <em>Example: demo@example.com / password123</em>
                                 </div>
                             )}
                             

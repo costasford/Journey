@@ -18,7 +18,7 @@ const DemoNotice = () => {
           rel="noopener noreferrer"
           className="demo-notice-link"
         >
-          View Full App →
+          View Code →
         </a>
       </div>
     </div>

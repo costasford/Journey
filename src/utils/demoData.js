@@ -1,4 +1,4 @@
-// Demo data for GitHub Pages deployment
+// Demo data for the GitHub Pages deployment
 // This provides mock data when the backend is not available
 
 export const demoUser = {
@@ -7,76 +7,51 @@ export const demoUser = {
   email: "demo@journey.app"
 };
 
+// Same fields as models/behavior.js and models/graph.js, so the pages can read
+// sample data and real data the same way. One behavior per measurement type.
 export const demoBehaviors = [
   {
     _id: "behavior1",
-    name: "Hand Raising",
-    description: "Student raises hand to participate in class",
-    user: "demo123",
-    createdAt: "2024-01-15T10:00:00Z"
+    behaviorName: "Hand Raising",
+    recording: "Frequency",
+    startDate: "2024-01-15",
+    goalDate: "2024-03-15",
+    user: "demo123"
   },
   {
-    _id: "behavior2", 
-    name: "Task Completion",
-    description: "Successfully completes assigned academic task",
-    user: "demo123",
-    createdAt: "2024-01-16T11:30:00Z"
+    _id: "behavior2",
+    behaviorName: "Homework Time",
+    recording: "Duration",
+    startDate: "2024-01-16",
+    goalDate: "2024-03-16",
+    user: "demo123"
   },
   {
     _id: "behavior3",
-    name: "Social Interaction",
-    description: "Initiates appropriate peer interaction during break time",
-    user: "demo123", 
-    createdAt: "2024-01-17T09:15:00Z"
+    behaviorName: "Playing With Classmates",
+    recording: "Interval Recording",
+    startDate: "2024-01-17",
+    goalDate: "2024-03-17",
+    user: "demo123"
+  },
+  {
+    _id: "behavior4",
+    behaviorName: "Washing Hands When Asked",
+    recording: "Latency Recording",
+    startDate: "2024-01-18",
+    goalDate: "2024-03-18",
+    user: "demo123"
   }
 ];
 
+// time is in seconds
 export const demoRecordings = [
-  {
-    _id: "recording1",
-    behavior: "behavior1",
-    date: "2024-01-20",
-    frequency: 5,
-    duration: 15,
-    notes: "Good participation during math lesson",
-    user: "demo123"
-  },
-  {
-    _id: "recording2", 
-    behavior: "behavior1",
-    date: "2024-01-21",
-    frequency: 8,
-    duration: 20,
-    notes: "Excellent engagement in science discussion", 
-    user: "demo123"
-  },
-  {
-    _id: "recording3",
-    behavior: "behavior2", 
-    date: "2024-01-20",
-    frequency: 3,
-    duration: 45,
-    notes: "Completed worksheet independently",
-    user: "demo123"
-  },
-  {
-    _id: "recording4",
-    behavior: "behavior2",
-    date: "2024-01-22", 
-    frequency: 4,
-    duration: 30,
-    notes: "Finished reading assignment on time",
-    user: "demo123"
-  },
-  {
-    _id: "recording5",
-    behavior: "behavior3",
-    date: "2024-01-21",
-    frequency: 2, 
-    duration: 10,
-    notes: "Played cooperatively with classmates",
-    user: "demo123"
-  }
+  { _id: "recording1", behavior: "behavior1", occurrences: 5, time: 900, user: "demo123" },
+  { _id: "recording2", behavior: "behavior1", occurrences: 8, time: 1200, user: "demo123" },
+  { _id: "recording3", behavior: "behavior2", occurrences: 1, time: 2700, user: "demo123" },
+  { _id: "recording4", behavior: "behavior2", occurrences: 1, time: 1800, user: "demo123" },
+  { _id: "recording5", behavior: "behavior3", occurrences: 2, time: 600, user: "demo123" },
+  { _id: "recording6", behavior: "behavior4", occurrences: 1, time: 8, user: "demo123" }
 ];
 
 export const demoGraphData = {
@@ -109,12 +84,23 @@ export const demoGraphData = {
   ]
 };
 
-// Check if we're in demo mode (no backend available)
+// Addresses that serve only the built front end, with no API behind it.
+// If the custom domain in public/CNAME changes, change it here too.
+const DEMO_HOSTS = ['journey.costasford.com'];
+
+// Check if we're in demo mode (no backend available). Any other address, and
+// local development, talks to the real API.
 export const isDemoMode = () => {
-  return process.env.NODE_ENV === 'production' && window.location.hostname.includes('github.io');
+  const host = window.location.hostname;
+  return process.env.NODE_ENV === 'production'
+    && (DEMO_HOSTS.includes(host) || host.endsWith('.github.io'));
 };
 
-// Demo API functions that return promises like the real API
+// What the visitor adds lives in memory only, so a reload brings back the samples
+let behaviors = [...demoBehaviors];
+let recordings = [...demoRecordings];
+
+// Demo API functions that return promises with the same shapes as the real API
 export const demoApi = {
   // User authentication
   login: (credentials) => {
@@ -132,7 +118,7 @@ export const demoApi = {
     return new Promise((resolve) => {
       setTimeout(() => {
         resolve({
-          user: { ...demoUser, ...userData },
+          user: demoUser,
           token: 'demo-token-' + Date.now()
         });
       }, 1000);
@@ -143,7 +129,7 @@ export const demoApi = {
   getAllBehaviors: () => {
     return new Promise((resolve) => {
       setTimeout(() => {
-        resolve(demoBehaviors);
+        resolve({ behaviors });
       }, 500);
     });
   },
@@ -153,11 +139,11 @@ export const demoApi = {
       setTimeout(() => {
         const newBehavior = {
           _id: 'behavior' + Date.now(),
-          ...behaviorData,
-          user: demoUser._id,
-          createdAt: new Date().toISOString()
+          ...Object.fromEntries(behaviorData), // the form sends FormData
+          user: demoUser._id
         };
-        resolve(newBehavior);
+        behaviors = [...behaviors, newBehavior];
+        resolve({ behaviors: newBehavior });
       }, 600);
     });
   },
@@ -166,20 +152,22 @@ export const demoApi = {
   getAllRecordings: () => {
     return new Promise((resolve) => {
       setTimeout(() => {
-        resolve(demoRecordings);
+        resolve({ records: recordings });
       }, 400);
     });
   },
 
-  createRecording: (recordingData) => {
+  createRecording: (recordingData, behaviorId) => {
     return new Promise((resolve) => {
       setTimeout(() => {
         const newRecording = {
           _id: 'recording' + Date.now(),
-          ...recordingData,
+          ...Object.fromEntries(recordingData),
+          behavior: behaviorId,
           user: demoUser._id
         };
-        resolve(newRecording);
+        recordings = [...recordings, newRecording];
+        resolve({ record: newRecording });
       }, 700);
     });
   },

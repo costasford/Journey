@@ -32,7 +32,7 @@ export default function ContactUs(){
             e.preventDefault();
             setStatus(true);
             setType("info");
-            setTitle("Demo Mode: Form submission simulated successfully!");
+            setTitle("Demo Mode: your message was not sent");
             setForm({ name: "", email: "", message: "" });
         } else {
             setStatus(true);
@@ -62,7 +62,7 @@ export default function ContactUs(){
                         fontSize: '14px',
                         textAlign: 'center'
                     }}>
-                        <strong>📧 Demo Mode:</strong> Contact form submissions are simulated for demo purposes
+                        <strong>📧 Demo Mode:</strong> This form doesn't send anything, and the phone number, email and office hours below are placeholders
                     </div>
                 )}
                 
@@ -150,7 +150,7 @@ export default function ContactUs(){
                                                 type="submit" 
                                                 className="btn btn-primary w-100"
                                                 disabled={state.submitting}
-                                                onClick={alertUser}>
+                                                onClick={isDemoMode() ? undefined : alertUser}>
                                                 {state.submitting ? 'Sending...' : 'Send Message'}
                                             </button>
                                         </form>

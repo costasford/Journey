@@ -65,7 +65,7 @@ export default function BehaviorForm({handleAddBehavior}){
                             value={behavior.recording}
                             required
                         >
-                            <option value="Default">--Select a Behavior Recording--</option>
+                            <option value="">--Select a Behavior Recording--</option>
                             <option value="Frequency">Frequency</option>
                             <option value="Duration">Duration</option>
                             <option value="Interval Recording">Interval Recording</option>

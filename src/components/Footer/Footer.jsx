@@ -1,4 +1,5 @@
 import './Footer.css';
+import { isDemoMode } from '../../utils/apiWrapper';
 import {
     MDBFooter,
     MDBContainer,
@@ -28,6 +29,7 @@ export default function Footer (){
         </a>
       </section>
 
+      {!isDemoMode() && (
       <section className=''>
         <form action=''>
           <div className='row d-flex justify-content-center'>
@@ -49,6 +51,7 @@ export default function Footer (){
           </div>
         </form>
       </section>
+      )}
 
       <section className='mb-4'>
         <p>

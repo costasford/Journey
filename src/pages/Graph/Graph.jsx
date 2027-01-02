@@ -1,22 +1,18 @@
 import { useParams } from 'react-router-dom';
 import Recording from '../../components/Recording/Recording';
-import { createRecord } from "../../utils/recordApi";
+import { api } from "../../utils/apiWrapper";
 import {useState} from 'react';
 import { Link } from 'react-router-dom';
 
-export default function Graph({behaviors}){
+export default function Graph({behaviors, onRecordAdded}){
 
-    const [records, setRecordsList] = useState([]);
     const [error, setError] = useState('');
     const { id } = useParams();
 
     async function handleAddRecord(record){
         try{
-            const data = await createRecord(record);
-            setRecordsList([
-                data.record,
-                ...setRecordsList
-            ]);
+            await api.createRecording(record, id);
+            await onRecordAdded();
         }catch(err){
             setError(err.message)
         }
@@ -24,7 +20,7 @@ export default function Graph({behaviors}){
 
     return (
         <>
-            <h1>Graph Page</h1>
+            <h1>Record Data</h1>
             <Link to={{ pathname: `/dashboard/behavior/${id}/records` }}>
               <button>
                 Show Recordings

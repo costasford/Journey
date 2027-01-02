@@ -1,23 +1,19 @@
 import './Behaviors.css';
 import BehaviorForm from '../../components/BehaviorForm/BehaviorForm';
 import { useState } from 'react';
-import { createBehavior } from '../../utils/behaviorApi';
+import { api } from '../../utils/apiWrapper';
 import { useNavigate } from 'react-router-dom';
 
-export default function Dashboard(){
+export default function Dashboard({onBehaviorAdded}){
 
     const navigate = useNavigate();
     
-    const [behaviorList, setBehavior] = useState([]);
     const [error, setError] = useState('');
 
     async function handleAddBehavior (behavior){
         try{
-            const data = await createBehavior(behavior);
-            setBehavior([
-                data.behavior,
-                ...behaviorList
-            ])
+            await api.createBehavior(behavior);
+            await onBehaviorAdded();
             navigate('/dashboard')
         }catch(err){
             setError(err.message)

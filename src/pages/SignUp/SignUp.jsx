@@ -2,8 +2,7 @@ import { useState } from 'react';
 import { Form, Button, Container, Card } from 'react-bootstrap';
 import { useNavigate, Link } from 'react-router-dom';
 import './SignUp.css';
-import userService from '../../utils/userService';
-import { isDemoMode } from '../../utils/apiWrapper';
+import { api, isDemoMode } from '../../utils/apiWrapper';
 
 export default function SignUp(props){
 
@@ -30,7 +29,7 @@ export default function SignUp(props){
             formData.append(key, signup[key])
         }
         try {
-            await userService.signup(formData);
+            await api.signup(formData);
             props.handleSignUpOrLogin()
             navigate('/dashboard')
         }catch(err){
@@ -62,9 +61,9 @@ export default function SignUp(props){
                                     fontSize: '14px',
                                     textAlign: 'center'
                                 }}>
-                                    <strong>📝 Demo Mode:</strong> Use any email/password to create a demo account!
+                                    <strong>📝 Demo Mode:</strong> Any made-up email and password will let you in. Please don't use a real password.
                                     <br />
-                                    <em>No real account will be created</em>
+                                    <em>No real account is created, and nothing you type is sent</em>
                                 </div>
                             )}
                             

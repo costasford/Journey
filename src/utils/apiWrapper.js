@@ -9,14 +9,18 @@ export const api = {
   // User functions
   login: async (credentials) => {
     if (isDemoMode()) {
-      return demoApi.login(credentials);
+      const { token } = await demoApi.login(credentials);
+      localStorage.setItem('token', token);
+      return;
     }
     return userService.login(credentials);
   },
 
   signup: async (userData) => {
     if (isDemoMode()) {
-      return demoApi.signup(userData);
+      const { token } = await demoApi.signup(userData);
+      localStorage.setItem('token', token);
+      return;
     }
     return userService.signup(userData);
   },
@@ -25,7 +29,7 @@ export const api = {
     if (isDemoMode()) {
       // Just clear any demo tokens from localStorage
       localStorage.removeItem('token');
-      return Promise.resolve();
+      return;
     }
     return userService.logout();
   },
@@ -34,10 +38,7 @@ export const api = {
     if (isDemoMode()) {
       // Return demo user if we have a demo token
       const token = localStorage.getItem('token');
-      if (token && token.startsWith('demo-token')) {
-        return Promise.resolve(demoUser);
-      }
-      return Promise.resolve(null);
+      return token && token.startsWith('demo-token') ? demoUser : null;
     }
     return userService.getUser();
   },
@@ -65,9 +66,9 @@ export const api = {
     return recordApi.showAllRecords(behaviorId);
   },
 
-  createRecording: async (recordingData) => {
+  createRecording: async (recordingData, behaviorId) => {
     if (isDemoMode()) {
-      return demoApi.createRecording(recordingData);
+      return demoApi.createRecording(recordingData, behaviorId);
     }
     return recordApi.createRecord(recordingData);
   },
@@ -91,7 +92,7 @@ export const getDemoNotice = () => {
   if (isDemoMode()) {
     return {
       show: true,
-      message: "📊 Demo Mode: This is a demonstration of Journey with sample data. No data will be saved.",
+      message: "Demo with sample data. You can add behaviors and record counts and times. Nothing you enter is sent or saved, and reloading clears it.",
       type: "info"
     };
   }
